@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カノジョのひみつ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="titleScreen" class="screenOverlay">
+        <div class="titleScreenBg" aria-hidden="true"></div>
+        <div class="titleScreenInner titleScreenCompact">
+            <img id="titleLogoImage" src="assets/title_logo.png" alt="カノジョのひみつ">
+            <div class="titleBottomActions">
+                <button id="titleStartBtn" class="mainBtn titlePrimaryBtn">スタート</button>
+                <button id="titleCollectionBtn" class="mainBtn titleSecondaryBtn">コレクション</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="collectionOverlay" class="screenOverlay hidden">
+        <div class="collectionModal">
+            <div class="collectionHeader">
+                <h2 class="galleryTitle">コレクション</h2>
+                <button id="collectionCloseBtn" class="mainBtn subtleBtn">閉じる</button>
+            </div>
+            <div id="endingGalleryList" class="endingGalleryList"></div>
+        </div>
+    </div>
+
+    <!-- ======= 導入演出レイヤー（本編UIとは独立） ======= -->
+    <div id="introLayer">
+        <!-- フェーズ1: タイプライターテキスト -->
+        <div id="introTypewriter">
+            <div id="introGameFrame">
+                <div id="introTypedText"></div>
+            </div>
+            <div id="introNextWrap">
+                <button id="introNextBtn" class="introBtn">次へ</button>
+            </div>
+        </div>
+
+        <!-- フェーズ2: 1日目カード -->
+        <div id="introDayCard" class="hidden">
+            <span id="introDayText">1日目</span>
+        </div>
+
+        <!-- フェーズ3: ノゾキ穴演出 -->
+        <div id="introHole" class="hidden">
+            <canvas id="introHoleCanvas"></canvas>
+            <div id="introHoleMask"></div>
+        </div>
+    </div>
+    <!-- ======= /導入演出レイヤー ======= -->
+
+    <div id="jumpScareFullscreenLayer" class="hidden">
+        <img id="jumpScareFullscreenCloseup" alt="jump scare fullscreen">
+    </div>
+
+    <div id="app">
+        <header id="topUi">
+            <div class="topRow">
+                <div class="leftInfo">
+                    <div id="dayLabel">1日目</div>
+                    <div id="timeLabel">18:20</div>
+                </div>
+                <div class="rightInfo inlineStats">
+                    <div class="inlineCounter"><span class="counterLabel">真相</span><span id="truthCount">0</span></div>
+                    <div class="inlineCounter"><span class="counterLabel">イベント</span><span id="eventCount">1 / 82</span></div>
+                </div>
+            </div>
+            <div class="centerInfo">
+                <div class="awarenessLabel">気づかれ度</div>
+                <div id="awarenessBar"><div id="awarenessFill"></div></div>
+                <div id="awareStage">段階 0 / 6</div>
+            </div>
+        </header>
+
+        <main id="mainView">
+            <canvas id="sceneCanvas" width="1280" height="720"></canvas>
+            <div id="jumpScareOverlay" class="hidden">
+                <canvas id="jumpScareCanvas" width="1280" height="720"></canvas>
+                <img id="jumpScareCloseup" alt="jump scare">
+            </div>
+            <div id="dayTransition" class="hidden">1日目</div>
+        </main>
+
+        <section id="dialogArea">
+            <div id="introText" class="dialogBox introBox"></div>
+            <div id="storyText" class="dialogBox storyBox">覗き穴の向こうで、彼女の夜が始まる。</div>
+        </section>
+
+        <section id="actionPanel">
+            <button id="surveyBtn" class="mainBtn actionBtn">周視</button>
+            <button id="focusBtn" class="mainBtn actionBtn">注視</button>
+            <button id="listenBtn" class="mainBtn actionBtn">耳澄</button>
+            <button id="observeBtn" class="mainBtn actionBtn">動観</button>
+        </section>
+
+        <footer id="bottomUi">
+            <button id="nextBtn" class="mainBtn hidden">次へ</button>
+        </footer>
+    </div>
+
+    <div id="endingPanel" class="hidden endingFullscreen">
+        <div class="endingScreenInner">
+            <h2 id="endingTitle"></h2>
+            <img id="endingImage" alt="ending image">
+            <p id="endingBody"></p>
+            <div class="endingActions">
+                <button id="endingRestart" class="mainBtn">もう一度</button>
+                <button id="endingToTitle" class="mainBtn subtleBtn">タイトルへ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/config.js"></script>
+    <script src="data/events.js"></script>
+    <audio id="jumpAudio" preload="auto" src="assets/jumpscare/jumpscare_voice.mp3"></audio>
+    <script src="game.js"></script>
+</body>
+</html>
